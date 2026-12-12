@@ -1,0 +1,208 @@
+/* ===== THÈME NÉON : fond indigo profond, accents cyan et magenta, texte très clair pour un contraste élevé ===== */
+
+:root{
+/* :root déclare des variables réutilisables : changer un thème = modifier ces lignes seulement */
+--fond-page: #0a0a1f;
+/* Indigo très sombre : fait ressortir les couleurs néon sans fatiguer les yeux */
+--fond-calc: #14143a;
+/* Un cran plus clair que la page pour que la calculatrice se détache */
+--fond-touche: #22224f;
+/* Touches numériques discrètes pour que les opérateurs captent l'attention */
+--texte: #f2f6ff;
+/* Presque blanc : contraste maximal sur les fonds sombres */
+--neon-cyan: #00f0ff;
+/* Couleur des opérateurs : forte saturation = effet néon */
+--neon-magenta: #ff3df0;
+/* Couleur du bouton égal : il doit être le plus visible car il valide le calcul */
+--neon-vert: #39ff88;
+/* Couleur des chiffres de l'écran : le vert phosphorescent rappelle les écrans lumineux */
+--fond-ecran: #05050f;
+/* Quasi noir derrière le résultat pour maximiser le contraste du texte vert */
+}
+
+body{
+background: var(--fond-page);
+/* Couleur de fond issue du thème, pour rester cohérent */
+margin: 0;
+/* Supprime la marge par défaut du navigateur qui décalerait le centrage */
+display: flex;
+/* Flexbox est le moyen le plus simple de centrer un élément horizontalement et verticalement */
+justify-content: center;
+/* Centre horizontalement */
+align-items: center;
+/* Centre verticalement */
+min-height: 100vh;
+/* min-height (au lieu de height) : sur un petit écran paysage, la page peut grandir et rester défilable au lieu de couper la calculatrice */
+font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+/* Police géométrique et lisible, avec des solutions de repli si elle n'est pas installée */
+}
+
+h2{
+color: var(--neon-cyan);
+/* Titre assorti aux opérateurs pour l'unité visuelle */
+margin: 0 0 15px;
+/* Seule la marge du bas est gardée : l'espace au-dessus est déjà donné par le padding de la calculatrice */
+text-shadow: 0 0 8px var(--neon-cyan);
+/* Halo lumineux : c'est ce qui crée l'effet "néon" */
+letter-spacing: 1px;
+/* Léger espacement des lettres pour améliorer la lisibilité d'un texte lumineux */
+}
+
+button{
+aspect-ratio: 1 / 1;
+/* Force la largeur à être égale à la hauteur : condition nécessaire pour obtenir un vrai cercle et non une ellipse */
+border-radius: 50%;
+/* 50 % arrondit complètement les coins : le bouton devient un cercle, comme demandé */
+border: 2px solid transparent;
+/* Bordure invisible réservée : évite que la taille des boutons change quand on ajoute une bordure au survol/focus */
+padding: 0;
+/* Le padding est inutile avec aspect-ratio et pourrait déformer le cercle */
+font-size: 1.1rem;
+/* Unité relative : respecte la taille de texte choisie par l'utilisateur dans son navigateur */
+font-weight: bold;
+/* Le gras améliore la lisibilité des symboles */
+font-family: inherit;
+/* Les boutons n'héritent pas la police par défaut ; inherit les aligne sur le reste du design */
+color: var(--texte);
+/* Texte clair par défaut pour les touches sombres */
+background: var(--fond-touche);
+/* Fond de base des touches numériques */
+cursor: pointer;
+/* Indique visuellement que l'élément est cliquable */
+box-shadow: 0 4px 0 #0c0c25;
+/* Ombre pleine en bas : donne un effet de touche en relief */
+transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+/* Transition courte : confirme l'action de l'utilisateur (le bouton réagit) sans ralentir l'usage */
+}
+
+button:hover{
+background: #34346e;
+/* Éclaircit la touche au survol pour confirmer qu'elle est interactive */
+}
+
+button:active{
+transform: translateY(3px);
+/* Enfonce visuellement le bouton quand on clique */
+box-shadow: 0 1px 0 #0c0c25;
+/* L'ombre se réduit en même temps, ce qui rend l'enfoncement crédible */
+}
+
+button:focus-visible{
+outline: 3px solid var(--neon-vert);
+/* Contour visible uniquement à la navigation au clavier : indispensable pour les personnes qui n'utilisent pas la souris */
+outline-offset: 3px;
+/* Écarte le contour du bouton pour qu'il ne se confonde pas avec sa bordure */
+}
+
+.keys{
+display: grid;
+/* Une grille garantit l'alignement parfait en lignes et colonnes */
+grid-template-columns: repeat(4, 1fr);
+/* 4 colonnes égales : 3 pour chiffres/fonctions, la dernière pour les opérateurs à droite ; 1fr s'adapte à la largeur du conteneur */
+gap: 12px;
+/* Espace entre les boutons pour éviter les clics accidentels */
+}
+
+.calculator{
+font-family: inherit;
+/* Hérite la police définie sur le body : un seul endroit à modifier */
+text-align: center;
+/* Centre le titre */
+background: var(--fond-calc);
+/* Fond issu du thème */
+border-radius: 24px;
+/* Grands arrondis cohérents avec les boutons ronds */
+width: min(340px, 92vw);
+/* Largeur de 340px au maximum, mais jamais plus de 92 % de l'écran : fonctionne sur mobile */
+padding: 22px;
+/* Marge intérieure pour que les boutons ne touchent pas les bords */
+box-shadow: 0 0 25px rgba(0, 240, 255, 0.35), 0 12px 30px rgba(0, 0, 0, 0.5);
+/* Lueur cyan (néon) + ombre portée sombre qui détache la calculatrice du fond */
+border: 1px solid var(--neon-cyan);
+/* Fin cadre néon qui délimite l'appareil */
+box-sizing: border-box;
+/* Inclut padding et bordure dans la largeur : sans cela la calculatrice dépasserait sa largeur définie */
+}
+
+#display{
+width: 100%;
+/* Occupe toute la largeur disponible */
+box-sizing: border-box;
+/* Évite que padding et bordure fassent déborder le champ du conteneur */
+background: var(--fond-ecran);
+/* Fond très sombre pour le contraste */
+border: 2px solid var(--neon-vert);
+/* Cadre vert assorti au texte */
+border-radius: 14px;
+/* Arrondi cohérent avec le reste */
+padding: 10px 14px;
+/* Espace intérieur pour que le texte ne colle pas au cadre */
+text-align: right;
+/* Les nombres s'alignent à droite, comme sur une vraie calculatrice */
+font-size: 2.2rem;
+/* Assez grand pour être lisible, mais assez petit pour afficher plusieurs chiffres */
+font-family: "Courier New", monospace;
+/* Police à chasse fixe : les chiffres restent alignés et ne "sautent" pas */
+color: var(--neon-vert);
+/* Texte vert néon sur fond presque noir */
+text-shadow: 0 0 6px var(--neon-vert);
+/* Halo cohérent avec le thème */
+overflow: hidden;
+/* Empêche un long nombre de sortir du cadre */
+}
+
+#message{
+min-height: 1.4em;
+/* Réserve la hauteur du message même vide : la calculatrice ne "saute" pas quand une erreur apparaît */
+margin: 6px 0 12px;
+/* Espace au-dessus et en dessous pour séparer l'écran des touches */
+font-size: 0.9rem;
+/* Plus petit que le résultat : c'est une information secondaire */
+color: #ff9bf6;
+/* Rose clair (et non magenta pur) pour garder un bon contraste sur le fond sombre */
+}
+
+.function-btn{
+background: #2d2d66;
+/* Fond un peu plus clair que les chiffres pour distinguer les fonctions (C, Del, RC) */
+color: var(--neon-vert);
+/* Texte vert : rattache ces boutons à la couleur de l'écran */
+border-color: var(--neon-vert);
+/* Contour vert qui renforce la catégorie "fonction" sans dépendre uniquement du fond */
+}
+
+.operator-btn{
+background: var(--neon-cyan);
+/* Cyan vif : les opérateurs sont l'action principale, ils doivent ressortir */
+color: #04040c;
+/* Texte quasi noir : le texte blanc serait illisible sur un cyan aussi clair */
+box-shadow: 0 4px 0 #008a94, 0 0 12px rgba(0, 240, 255, 0.6);
+/* Ombre de relief plus foncée + halo néon */
+}
+
+.operator-btn:hover{
+background: #7dfaff;
+/* Éclaircit au survol ; reste suffisamment clair pour garder le contraste avec le texte sombre */
+}
+
+.equal-btn{
+background: var(--neon-magenta);
+/* Magenta : couleur unique pour le bouton qui valide, afin de ne jamais le confondre */
+color: #0a0a1f;
+/* Texte sombre pour un bon contraste sur le magenta clair */
+box-shadow: 0 4px 0 #a3189a, 0 0 14px rgba(255, 61, 240, 0.7);
+/* Relief + halo magenta */
+}
+
+.equal-btn:hover{
+background: #ff7af5;
+/* Magenta éclairci au survol (le modèle passait au rouge, ce qui suggérait à tort une erreur) */
+}
+
+@media (prefers-reduced-motion: reduce){
+/* Respecte le choix des personnes qui désactivent les animations dans leur système (vertiges, troubles vestibulaires) */
+button{
+transition: none;
+/* Supprime la transition pour ces utilisateurs */
+}
+}

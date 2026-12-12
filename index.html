@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- Déclare HTML5 : sans cela, le navigateur passe en "mode quirks" et interprète le CSS de façon imprévisible -->
+<html lang="fr">
+<!-- lang="fr" : les lecteurs d'écran choisissent la bonne prononciation et le navigateur propose la bonne correction orthographique (le modèle fourni disait "en" alors que le contenu est en français) -->
+<head>
+<!-- Zone d'en-tête : métadonnées invisibles, nécessaires au navigateur avant d'afficher la page -->
+<meta charset="UTF-8">
+<!-- UTF-8 : garantit que les accents et le symbole × s'affichent correctement quel que soit le système -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Sans cette ligne, un téléphone afficherait la page comme sur un grand écran, en minuscule -->
+<title>Calculatrice Néon</title>
+<!-- Le titre apparaît dans l'onglet et les favoris ; un titre précis aide l'utilisateur à retrouver l'onglet -->
+<link rel="stylesheet" href="style.css">
+<!-- Le CSS est dans un fichier séparé pour séparer le contenu (HTML) de la présentation (CSS), ce qui facilite la maintenance -->
+</head>
+<body>
+<!-- Contenu visible de la page -->
+
+<!-- Conteneur principal : regroupe tous les éléments pour pouvoir le centrer et le styliser d'un seul bloc -->
+<div class="calculator">
+<h2>CIN101 Calculatrice</h2>
+<!-- h2 : titre de la calculatrice, utile pour la structure de la page et pour les lecteurs d'écran -->
+<input id="display" readonly aria-label="Affichage de la calculatrice">
+<!-- readonly : l'utilisateur doit passer par les boutons, ce qui évite de saisir des lettres qui feraient échouer eval() ; l'id permet à JS de retrouver l'écran ; aria-label décrit le champ à un lecteur d'écran car il n'a pas de <label> visible -->
+<p id="message" aria-live="polite"></p>
+<!-- Zone de message d'erreur : aria-live="polite" fait annoncer le texte aux lecteurs d'écran dès qu'il change, sans interrompre ce qu'ils lisent -->
+
+<div class="keys">
+<!-- Grille de 4 colonnes : les 3 premières contiennent les chiffres, la 4e (à droite) contient tous les opérateurs, comme demandé -->
+
+<!-- Ligne 1 : fonctions de contrôle + racine carrée, puis opérateur de division à droite -->
+<button onclick="clearDisplay()" class="function-btn" aria-label="Effacer tout">C</button>
+<!-- Bouton C : remet l'écran à zéro ; aria-label est plus explicite que la simple lettre "C" -->
+<button onclick="Del()" class="function-btn" aria-label="Supprimer le dernier caractère">Del</button>
+<!-- Bouton Del : corrige une faute de frappe sans tout effacer -->
+<button onclick="squareRoot()" class="function-btn" aria-label="Racine carrée">RC</button>
+<!-- Nouvelle fonction : racine carrée ; libellé RC comme dans l'énoncé -->
+<button onclick="insert('/')" class="operator-btn" aria-label="Diviser">/</button>
+<!-- insert('/') ajoute l'opérateur tel quel ; eval() comprend "/" -->
+
+<!-- Ligne 2 -->
+<button onclick="insert('7')">7</button>
+<!-- Chaque chiffre appelle insert() : une seule fonction évite de dupliquer la logique 10 fois -->
+<button onclick="insert('8')">8</button>
+<button onclick="insert('9')">9</button>
+<button onclick="insert('*')" class="operator-btn" aria-label="Multiplier">x</button>
+<!-- La valeur envoyée est '*' (ce que JS comprend) mais le texte affiché est "x" (ce que l'utilisateur comprend) -->
+
+<!-- Ligne 3 -->
+<button onclick="insert('4')">4</button>
+<button onclick="insert('5')">5</button>
+<button onclick="insert('6')">6</button>
+<button onclick="insert('-')" class="operator-btn" aria-label="Soustraire">-</button>
+
+<!-- Ligne 4 -->
+<button onclick="insert('1')">1</button>
+<button onclick="insert('2')">2</button>
+<button onclick="insert('3')">3</button>
+<button onclick="insert('+')" class="operator-btn" aria-label="Additionner">+</button>
+
+<!-- Ligne 5 : zéro, virgule, changement de signe, puis le signe égal dans la colonne de droite -->
+<button onclick="insert('0')">0</button>
+<button onclick="insert('.')" aria-label="Virgule décimale">.</button>
+<!-- Le point (et non la virgule) est le séparateur décimal de JavaScript -->
+<button onclick="toggleSign()" aria-label="Changer le signe">+/-</button>
+<!-- Le paramètre inutile '+/-' du modèle est supprimé : la fonction ne l'utilisait pas -->
+<button onclick="calculate()" class="equal-btn" aria-label="Calculer le résultat">=</button>
+<!-- Le bouton = déclenche le calcul ; une classe dédiée permet de le distinguer visuellement des autres opérateurs -->
+</div>
+</div>
+
+<script src="script.js"></script>
+<!-- Script placé en fin de body : le HTML est déjà chargé quand il s'exécute, donc getElementById trouve bien l'écran -->
+</body>
+</html>
